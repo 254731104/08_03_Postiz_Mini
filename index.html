@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postiz Mini — Plan the schedule before you publish</title>
+<meta name="description" content="Turn a batch of drafts into a cross-platform social schedule with UTC/local times, risk checks and an agent-ready handoff queue. No login, no publishing.">
+<link rel="canonical" href="https://postiz-mini.pages.dev/">
+<meta property="og:title" content="Postiz Mini — Plan the schedule before you publish">
+<meta property="og:description" content="A validation-stage scheduling and handoff layer for five low-friction social platforms.">
+<meta property="og:url" content="https://postiz-mini.pages.dev/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/css/main.css">
+<script>try{const t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Postiz Mini","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Cross-platform social scheduling plan and agent handoff, validation stage.","url":"https://postiz-mini.pages.dev/"}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/">Postiz <span>Mini</span></a>
+  <nav class="nav-links">
+    <a class="active" href="/">Home</a><a href="/app">Workbench</a><a href="/docs">Docs</a><a href="/privacy">Privacy</a>
+    <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+  </nav>
+</div></header>
+<main>
+<div class="wrap hero">
+  <h1>Plan the schedule first. <em>Publish later.</em></h1>
+  <p>Postiz Mini turns a batch of drafts into a reviewable cross-platform calendar: local and UTC times, character and hashtag checks, risk flags, and a JSON handoff queue your editor or AI agent can actually use.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/app">Open workbench →</a>
+    <a class="btn btn-ghost" href="/docs">Read the boundaries</a>
+  </div>
+  <div class="badge-row">
+    <span class="badge">5 platforms</span><span class="badge">DST-aware time zones</span><span class="badge">JSON + ICS export</span><span class="badge">No login · no storage</span>
+  </div>
+</div>
+<div class="wrap">
+  <section>
+    <h2 class="section-title">Three steps, no account</h2>
+    <p class="section-sub">A planning layer, not another dashboard you have to maintain.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="step-no">01 / INPUT</div><h3>Drop in your drafts</h3><p>One draft per line. Pick X, LinkedIn, Bluesky, Mastodon and Telegram, then set the date range and posting slots.</p></div>
+      <div class="card"><div class="step-no">02 / CHECK</div><h3>See what would fail</h3><p>Character limits, hashtag caps, weekend slots, duplicate copy and too-dense posting are flagged before anything goes out.</p></div>
+      <div class="card"><div class="step-no">03 / HANDOFF</div><h3>Export the plan</h3><p>Download a JSON queue with ready-to-review text and an ICS calendar. Your agent or human editor executes it later.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="section-title">Supported platforms</h2>
+    <p class="section-sub">Only low-friction platforms are included in this validation build.</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>X · 280 weighted</h3><p>URLs count as 23; emoji and CJK count as 2. Links move to the first comment.</p></div>
+      <div class="card"><h3>LinkedIn · 3,000</h3><p>Links stay inline. Up to five hashtags suggested.</p></div>
+      <div class="card"><h3>Bluesky · 300 graphemes</h3><p>Counts what users see; URLs count at full length.</p></div>
+      <div class="card"><h3>Mastodon · 500</h3><p>URLs count as 23 characters; four hashtags suggested.</p></div>
+      <div class="card"><h3>Telegram · 4,096</h3><p>Long-form channel posts, links stay inline.</p></div>
+      <div class="card"><h3>Agent-ready by default</h3><p>Every plan is also available through <code>POST /api/plan</code> and a tool manifest at <code>/api/mcp/tools</code>.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="note"><strong>What this is not.</strong> It does not connect accounts, publish posts, upload media, schedule on platform servers, or store your drafts. This is a validation-stage planning layer: the output is a plan you can inspect, not a claim that something was published. The 90-day stop rule is documented in the PRD.</div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap"><span>Postiz Mini · validation build · <code>postiz-mini/1.0</code></span><span><a href="/docs">Docs</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+<script>document.getElementById('themeBtn').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('pm-theme',n)}catch(e){}});</script>
+</body>
+</html>

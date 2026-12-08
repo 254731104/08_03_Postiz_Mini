@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — Postiz Mini</title>
+<meta name="description" content="Generate a cross-platform social schedule with preflight checks and export it as JSON or ICS.">
+<link rel="canonical" href="https://postiz-mini.pages.dev/app">
+<meta property="og:title" content="Workbench — Postiz Mini">
+<meta property="og:url" content="https://postiz-mini.pages.dev/app">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/css/main.css">
+<script>try{const t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/">Postiz <span>Mini</span></a>
+  <nav class="nav-links">
+    <a href="/">Home</a><a class="active" href="/app">Workbench</a><a href="/docs">Docs</a><a href="/privacy">Privacy</a>
+    <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+  </nav>
+</div></header>
+<main class="wrap workbench">
+  <h1>Schedule workbench</h1>
+  <p class="lead">One draft per line. The engine distributes them across dates, slots and platforms, then flags what needs review.</p>
+  <div class="form-grid">
+    <div class="card">
+      <div class="field">
+        <label for="drafts">Drafts (1–20 lines)</label>
+        <textarea id="drafts" spellcheck="false">Shipped v1.2 — faster exports and fewer edge cases. Details: https://example.com/release
+What we learned from 30 days of building in public
+Hot take: most scheduling tools fail at handoff, not at posting.</textarea>
+        <div class="hint">Empty lines are rejected. Long or duplicate drafts are flagged, never silently changed.</div>
+      </div>
+      <div class="field">
+        <label>Target platforms</label>
+        <div class="checks" id="platformChecks"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="field"><label for="startDate">Start date</label><input type="date" id="startDate" value="2026-12-09"></div>
+      <div class="field"><label for="timezone">Time zone</label><select id="timezone"></select><div class="hint">Offsets and daylight saving are resolved with the browser's time-zone database.</div></div>
+      <div class="field"><label for="slots">Posting slots</label><input type="text" id="slots" value="09:00, 13:00, 20:00"><div class="hint">1–4 values in HH:MM, comma separated.</div></div>
+      <div class="field"><label for="days">Number of days</label><input type="number" id="days" value="3" min="1" max="14"></div>
+      <button class="btn btn-primary" id="runBtn" type="button">Generate schedule</button>
+      <div class="mode-note" id="modeNote" hidden></div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn btn-ghost btn-sm" id="jsonBtn" type="button" disabled>Download JSON</button>
+        <button class="btn btn-ghost btn-sm" id="icsBtn" type="button" disabled>Download ICS</button>
+        <button class="btn btn-ghost btn-sm" id="copyBtn" type="button" disabled>Copy summary</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><b id="sTotal">0</b><span>posts planned</span></div>
+    <div class="stat"><b id="sPlatforms">0</b><span>platforms used</span></div>
+    <div class="stat"><b id="sIssues">0</b><span>warnings / errors</span></div>
+    <div class="stat"><b id="sWindow">—</b><span>UTC window</span></div>
+  </div>
+  <div id="errorBox" hidden></div>
+  <div class="table-wrap" id="resultWrap" hidden>
+    <table><thead><tr><th>#</th><th>Local time</th><th>UTC</th><th>Platform</th><th>Text</th><th>Check</th></tr></thead><tbody id="resultBody"></tbody></table>
+  </div>
+</main>
+<footer><div class="wrap"><span>Postiz Mini · validation build · no drafts are stored or published</span><span><a href="/docs">Docs</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

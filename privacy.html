@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Postiz Mini</title>
+<link rel="canonical" href="https://postiz-mini.pages.dev/privacy">
+<link rel="stylesheet" href="/css/main.css">
+<script>try{const t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">Postiz <span>Mini</span></a><nav class="nav-links"><a href="/">Home</a><a href="/app">Workbench</a><a href="/docs">Docs</a><a class="active" href="/privacy">Privacy</a><button class="theme-btn" id="themeBtn" type="button">Theme</button></nav></div></header>
+<main class="wrap doc" style="padding-top:36px">
+<h1 style="font-size:30px;margin:0 0 8px">Privacy</h1>
+<p>Last updated: 2026-12-08.</p>
+<h2>What we receive</h2>
+<p>When you use the workbench or the API, your drafts, selected platforms and scheduling settings are sent to the page's own API endpoint to generate a plan. They are processed in memory and are not written to a database, file or log that we control.</p>
+<h2>What we do not collect</h2>
+<ul><li>No account, e-mail address, social-media token or password.</li><li>No analytics script and no third-party advertising cookie.</li><li>No tracking parameter in the exported JSON or ICS files.</li></ul>
+<h2>Local storage</h2>
+<p>The only value stored in your browser is your light/dark theme preference, under the key <code>pm-theme</code>. You can clear it at any time.</p>
+<h2>Third parties</h2>
+<p>The site is served by Cloudflare Pages. Cloudflare may process standard request metadata such as IP address and user agent as part of delivering the page; this is outside the application's own data handling.</p>
+<h2>Contact</h2>
+<p>This is a validation-stage project with no support channel. Do not submit confidential information to the workbench.</p>
+</main>
+<footer><div class="wrap"><span>Postiz Mini · validation build</span><span><a href="/docs">Docs</a> · <a href="/terms">Terms</a></span></div></footer>
+<script>document.getElementById('themeBtn').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('pm-theme',n)}catch(e){}});</script>
+</body>
+</html>

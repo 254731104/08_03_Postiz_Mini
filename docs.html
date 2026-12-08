@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — Postiz Mini</title>
+<meta name="description" content="API contract, agent tool manifest and explicit boundaries of Postiz Mini.">
+<link rel="canonical" href="https://postiz-mini.pages.dev/docs">
+<link rel="stylesheet" href="/css/main.css">
+<script>try{const t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">Postiz <span>Mini</span></a><nav class="nav-links"><a href="/">Home</a><a href="/app">Workbench</a><a class="active" href="/docs">Docs</a><a href="/privacy">Privacy</a><button class="theme-btn" id="themeBtn" type="button">Theme</button></nav></div></header>
+<main class="wrap doc" style="padding-top:36px">
+<h1 style="font-size:30px;margin:0 0 8px">Documentation</h1>
+<p>Postiz Mini is a validation-stage scheduling planner. It produces a plan; it never publishes. Everything below is the full public contract.</p>
+<h2>Boundaries</h2>
+<ul>
+<li>No OAuth account connection, no publishing, no platform-side scheduling, no media upload.</li>
+<li>No login, no e-mail collection, no database. Drafts exist only for the duration of a request or a browser session.</li>
+<li>Five platforms only: X, LinkedIn, Bluesky, Mastodon, Telegram.</li>
+<li>The plan is a candidate for human or agent review, not proof that a post went live.</li>
+</ul>
+<h2>REST API</h2>
+<p>All endpoints return JSON with <code>Access-Control-Allow-Origin: *</code>. Errors are structured as <code>{"success":false,"error":{"code":"...","message":"..."}}</code>.</p>
+<pre class="code">GET  /api/health        → { success, service, version, time }
+GET  /api/platforms     → { success, platforms, timezones }
+POST /api/plan          → { success, plan: { summary, items }, meta }
+GET  /api/mcp/tools     → { success, tools }</pre>
+<p>Example request:</p>
+<pre class="code">curl -X POST https://postiz-mini.pages.dev/api/plan \
+  -H 'Content-Type: application/json' \
+  -d '{"drafts":["Launch day is here. https://example.com"],"platforms":["x","linkedin"],"startDate":"2026-12-09","timezone":"Asia/Shanghai","slots":["09:00","20:00"],"days":3}'</pre>
+<p>Input limits: 1–20 drafts (each ≤ 5000 characters), 1–5 platforms, 1–4 slots in <code>HH:MM</code>, 1–14 days. Invalid input returns HTTP 400.</p>
+<h2>Counting rules</h2>
+<ul>
+<li><strong>X</strong> — weighted mode: URL counts as 23, emoji and CJK characters count as 2; links move to the first comment.</li>
+<li><strong>LinkedIn / Telegram</strong> — Unicode code points; links stay inline.</li>
+<li><strong>Bluesky</strong> — user-visible graphemes; links count at full length.</li>
+<li><strong>Mastodon</strong> — URL counts as 23 characters.</li>
+</ul>
+<p>Time zones use the <code>Intl.DateTimeFormat</code> short-offset database, so daylight saving is resolved for the selected date. The engine emits both a formatted local time and an ISO 8601 UTC time.</p>
+<h2>Agent tool manifest</h2>
+<p><code>GET /api/mcp/tools</code> returns three tool definitions: <code>generate_schedule</code>, <code>list_platforms</code> and <code>validate_post</code>. This is a descriptive manifest over plain HTTP, not a hosted MCP (Model Context Protocol) transport. An agent can call <code>/api/plan</code> and <code>/api/platforms</code> directly using the published schemas.</p>
+<h2>Exports</h2>
+<p>JSON contains the full plan, per-post ready-to-review text, first-comment text, applied rules, issues and generation metadata. ICS contains 15-minute calendar events with UTC timestamps. Neither file includes tracking fields.</p>
+<h2>Stop rule</h2>
+<p>If the validation stage does not produce five seed users plus one payment (or three written intentions) within 90 days, tool development stops and the content/SOP assets become the product. See the PRD in the project directory.</p>
+</main>
+<footer><div class="wrap"><span>Postiz Mini · validation build · <code>postiz-mini/1.0</code></span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
+<script>document.getElementById('themeBtn').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('pm-theme',n)}catch(e){}});</script>
+</body>
+</html>
